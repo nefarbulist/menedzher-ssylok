@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Менеджер ссылок</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="side">
+      <h1>Закладки</h1>
+      <nav>
+        <button class="nav-btn active" data-view="all">Все закладки</button>
+        <button class="nav-btn" data-view="archive">Архив</button>
+      </nav>
+      <h2>Теги</h2>
+      <div id="tags" class="tags"></div>
+    </aside>
+    <main>
+      <header class="top">
+        <input id="search" type="search" placeholder="Поиск по названию, описанию, тегам" aria-label="Поиск">
+        <select id="sort" aria-label="Сортировка">
+          <option value="added">Недавно добавленные</option>
+          <option value="visited">Недавно открытые</option>
+          <option value="count">Самые популярные</option>
+        </select>
+        <button id="theme" class="ghost" aria-label="Сменить тему">Тема</button>
+        <button id="add" class="primary">Добавить закладку</button>
+      </header>
+      <section id="list" class="grid"></section>
+      <p id="empty" class="empty" hidden></p>
+    </main>
+  </div>
+
+  <dialog id="dialog">
+    <form id="form" method="dialog">
+      <h2 id="dialog-title">Новая закладка</h2>
+      <label>Название <input name="title" required maxlength="80"></label>
+      <label>Описание <textarea name="desc" rows="3" maxlength="300"></textarea></label>
+      <label>Ссылка <input name="url" type="url" required placeholder="https://example.com"></label>
+      <label>Теги (через запятую) <input name="tags" placeholder="учёба, дизайн"></label>
+      <p id="error" class="error" role="alert"></p>
+      <div class="row">
+        <button type="button" id="cancel" class="ghost">Отмена</button>
+        <button type="submit" class="primary">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
