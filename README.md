@@ -173,7 +173,3 @@ menedzher-ssylok/
 ## Автор
 
 КСЕНИЯ МАСЛЮК — [github.com/nefarbulist](https://github.com/nefarbulist)
-
-## Лицензия
-
-Проект распространяется по лицензии MIT, подробности в файле [LICENSE](LICENSE).
